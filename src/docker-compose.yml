@@ -1,0 +1,23 @@
+services:
+  testbackend:
+    image: ${DOCKER_REGISTRY-}testbackend
+    build:
+      context: .
+      dockerfile: Test-Backend/Dockerfile
+    depends_on:
+      - test-backend.postgres
+    ports:
+      - 5000:8080
+      - 5001:8081
+
+  test-backend.postgres:
+    image: postgres:latest
+    container_name: test-backend.PostgreSql
+    environment:
+      - POSTGRES_DB=CarBrand
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - ./.containers/db:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
